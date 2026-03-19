@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Book</title>
+    <link rel="stylesheet" th:href="@{/main.css}">
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+
+<h1>Edit Book</h1>
+
+<!--
+    FORM SETUP
+    th:object="${book}" binds the form to the Book object loaded from DB.
+    This Book object already contains:
+        - id
+        - title
+        - description
+        - categoryId
+        - tagIds (Spring will populate this automatically)
+        - category (category object)
+        - tags (list of tag objects) -->
+<form th:action="@{/books/update}" th:object="${book}" method="post">
+
+    <!--
+        IMPORTANT:
+        Hidden ID field.
+        Needed so Spring knows which book to update. -->
+    <input type="hidden" th:field="*{id}">
+
+    <!-- TITLE -->
+    <label>Title:</label>
+    <input type="text" th:field="*{title}" required>
+    <br>
+
+    <!-- DESCRIPTION -->
+    <label>Description:</label>
+    <textarea th:field="*{description}"></textarea>
+    <br>
+
+    <!--
+        CATEGORY DROPDOWN
+        th:field="*{categoryId}" binds to the integer categoryId.
+
+        Thymeleaf automatically selects the current category because
+        categoryId is already set in the Book object. -->
+    <label>Category:</label>
+    <select th:field="*{categoryId}">
+        <option th:each="cat : ${categories}"
+                th:value="${cat.id}"
+                th:text="${cat.name}">
+        </option>
+    </select>
+    <br>
+
+    <!--
+        TAG CHECKBOXES
+        th:field="*{tagIds}" binds to List<Integer> tagIds.
+
+        Thymeleaf automatically checks the boxes for tags the book already has.
+
+        This works because:
+            - Book.tags (objects) exist
+            - Spring converts them into tagIds -->
+    <label>Tags:</label>
+    <div th:each="tag : ${tags}">
+        <input type="checkbox"
+               th:field="*{tagIds}"
+               th:value="${tag.id}">
+        <span th:text="${tag.name}"></span>
+    </div>
+    <br>
+
+    <button type="submit">Update</button>
+</form>
+
+<button><a href="/books/list">Back</a></button>
+
+</body>
+</html>

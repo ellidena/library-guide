@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+</head>
+
+<body>
+
+<!-- HEADER FRAGMENT -->
+<div th:fragment="header">
+
+    <header style="padding: 10px; background-color: #f0f0f0; margin-bottom: 20px;">
+        <h2>LibraryGuide</h2>
+
+        <nav>
+            <a href="/books/list">All Books</a> |
+            <a href="/books/add">Add Book</a>
+        </nav>
+    </header>
+
+</div>
+
+</body>
+</html>

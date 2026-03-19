@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Books</title>
+    <link rel="stylesheet" th:href="@{/main.css}">
+</head>
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+
+<h1>All Books</h1>
+
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Category</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="book : ${books}">
+        <td th:text="${book.title}"></td>
+        <td th:text="${book.description}"></td>
+        <td th:text="${book.category.name}"></td>
+
+        <td>
+            <button>
+                <a th:href="@{/books/{id}(id=${book.id})}">View</a>
+            </button>
+        </td>
+
+        <td>
+            <button>
+                <a th:href="@{/books/{id}/tags(id=${book.id})}">Tags</a>
+            </button>
+        </td>
+
+        <td>
+            <button>
+                <a th:href="@{/books/{id}/edit(id=${book.id})}">Edit</a>
+            </button>
+        </td>
+
+        <td>
+            <form th:action="@{/books/delete/{id}(id=${book.id})}" method="post">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<button><a href="/books/add">Add Book</a></button>
+
+</body>
+</html>

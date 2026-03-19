@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Book</title>
+    <!-- Loads CSS file -->
+    <link rel="stylesheet" th:href="@{/main.css}">
+</head>
+<body>
+<!-- HEADER FRAGMENT -->
+<div th:replace="fragments/header :: header"></div>
+
+<h1>Add New Book</h1>
+<!--
+    FORM SETUP
+    th:object="${book}" binds the form to a Book object.
+    Every th:field="*{...}" inside the form writes into that Book object.
+-->
+<form th:action="@{/books/save}" th:object="${book}" method="post">
+
+    <!--
+    TITLE INPUT
+    th:field="*{title}" binds to Book.title.
+    This is a simple text field. -->
+    <label>Title:</label>
+    <input type="text" th:field="*{title}" required>
+    <br>
+
+    <!--
+    DESCRIPTION INPUT
+    th:field="*{description}" binds to Book.description.
+    A textarea is used for longer text. -->
+    <label>Description:</label>
+    <textarea th:field="*{description}" placeholder="Describe the book"></textarea>
+    <br>
+
+    <!--
+    CATEGORY DROPDOWN (ONE-TO-MANY)
+    th:field="*{categoryId}" binds to Book.categoryId (an int).
+
+    The controller provides a list of Category objects as ${categories}.
+
+    Each <option> uses:
+        th:value="${cat.id}"   → the ID sent to the server
+        th:text="${cat.name}"  → what the user sees -->
+    <label>Category:</label>
+    <select th:field="*{categoryId}">
+        <option th:each="cat : ${categories}"
+                th:value="${cat.id}"
+                th:text="${cat.name}">
+        </option>
+    </select>
+    <br>
+
+    <!--
+    TAG CHECKBOXES (MANY-TO-MANY)
+    th:field="*{tagIds}" binds to Book.tagIds (List<Integer>).
+
+    Each checkbox sends one tag ID.
+
+    Spring automatically collects all checked values into tagIds. -->
+    <label>Tags:</label>
+    <div th:each="tag : ${tags}">
+        <input type="checkbox"
+               th:field="*{tagIds}"
+               th:value="${tag.id}">
+        <span th:text="${tag.name}"></span>
+    </div>
+    <br>
+    <!--
+        SUBMIT BUTTON
+        Sends the form to POST /books/save.
+
+        The controller receives a Book object with:
+            title
+            description
+            categoryId
+            tagIds (list)
+
+        The repository then inserts into:
+            book table
+            book_tag junction table -->
+    <button type="submit">Save</button>
+</form>
+
+<button><a href="/books/list">Back</a></button>
+
+</body>
+</html>
