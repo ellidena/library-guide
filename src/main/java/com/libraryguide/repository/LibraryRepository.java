@@ -171,8 +171,7 @@ public class LibraryRepository {
         );
 
         // Update tags
-        deleteTagsForBook(book.getId());
-        addTagsToBook(book.getId(), book.getTagIds());
+        updateTagsForBook(book.getId(), book.getTagIds());
     }
 
     public void deleteBook(int id) {
